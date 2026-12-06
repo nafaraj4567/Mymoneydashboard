@@ -1,6 +1,4 @@
-
 name: Build My Money Dashboard APK
-
 "on":
   workflow_dispatch:
   push:
@@ -20,7 +18,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -o MyMoneyDashboardAndroid_Project_fixed.zip -d .
+          unzip -o MyMoneyDashboardAndroid_Project.zip -d .
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -34,9 +32,6 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Check Java Version
-        run: java -version
-
       - name: Build APK
         working-directory: MyMoneyDashboardAndroid
         run: gradle assembleDebug
@@ -47,3 +42,4 @@ jobs:
           name: MyMoneyDashboard-APK
           path: MyMoneyDashboardAndroid/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
